@@ -44,5 +44,8 @@ void loop() {
 }
 
 void scenario(int robsense, int fleftsensor, int frightsensor, int bleftsensor, int brightsensor){
-if(robsense < 1000){}
+if(robsense < 1000 && fleftsensor == [low] && frightsensor == [low] && bleftsensor == [low] && brightsensor == [low]){
+  digitalWrite(leftF, HIGH)
+  digitalWrite(rightF, HIGH)
+}
 }
