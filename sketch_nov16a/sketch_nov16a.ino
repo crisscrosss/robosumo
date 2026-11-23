@@ -57,7 +57,7 @@ void scenario(int robsense, int fleftsensor, int frightsensor, int bleftsensor, 
 
   if(robsense > 1000 && fleftsensor == [low] && frightsensor == [low] && bleftsensor == [low] && brightsensor == [low]){
     digitalWrite(leftF, LOW);
-    digitalWrite(rightF, HIGH;)
+    digitalWrite(rightF, HIGH);
     digitalWrite(leftB, LOW);
     digitalWrite(rightB, LOW);
   }
