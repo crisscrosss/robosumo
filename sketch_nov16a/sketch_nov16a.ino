@@ -45,7 +45,7 @@ void loop() {
 
 void scenario(int robsense, int fleftsensor, int frightsensor, int bleftsensor, int brightsensor){
 
-  //go forward
+  //if the robot senses something,go forward
   if(robsense <= 1000 && fleftsensor == [low] && frightsensor == [low] && bleftsensor == [low] && brightsensor == [low])
   {
     digitalWrite(leftF, HIGH);
@@ -54,8 +54,8 @@ void scenario(int robsense, int fleftsensor, int frightsensor, int bleftsensor, 
     digitalWrite(rightB, LOW);
   }
 
-  //nothing spin
-
+    
+  //if senses nothing, spin
   if(robsense > 1000 && fleftsensor == [low] && frightsensor == [low] && bleftsensor == [low] && brightsensor == [low])
   {
     digitalWrite(leftF, LOW);
@@ -63,6 +63,8 @@ void scenario(int robsense, int fleftsensor, int frightsensor, int bleftsensor, 
     digitalWrite(leftB, LOW);
     digitalWrite(rightB, LOW);
   }
+
+
   //if there is no robot in front but theres a boundary on the top sensors,reverse
   if(robsense > 1000 && (fleftsensor == [high] || frightsensor == [high]) && bleftsensor == [low] && brightsensor == [low])
   {
@@ -73,6 +75,7 @@ void scenario(int robsense, int fleftsensor, int frightsensor, int bleftsensor, 
     delay(1)
   }
 
+    
 //if there is no robot in front but theres a boundary on the bottom sensors,forward
   if(robsense > 1000 && (fleftsensor == [low] || frightsensor == [low]) && bleftsensor == [high] && brightsensor == [high])
   {
