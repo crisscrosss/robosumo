@@ -70,6 +70,7 @@ void scenario(int robsense, int fleftsensor, int frightsensor, int bleftsensor, 
     digitalWrite(rightF, LOW);
     digitalWrite(leftB, HIGH);
     digitalWrite(rightB, HIGH);
+    delay(1)
   }
 
 //if there is no robot in front but theres a boundary on the bottom sensors,forward
@@ -79,6 +80,7 @@ void scenario(int robsense, int fleftsensor, int frightsensor, int bleftsensor, 
     digitalWrite(rightF, HIGH);
     digitalWrite(leftB, LOW);
     digitalWrite(rightB, LOW);
+    delay(1)
   }  
     
 }
