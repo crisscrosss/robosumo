@@ -22,6 +22,8 @@ int robsense = 0;
 int fleftsensor = 0;
 int frightsensor = 0;
 int bsensor = 0;
+
+//boundary detection variables (1 if the sensor is off the arena, 0 if the sensor is on the arena)
 int fdet;
 int rdet;
 int bdet;
@@ -46,20 +48,20 @@ void loop() {
   frightsensor = analogRead(A2);
   bsensor = analogRead(A6);
 
+  /*sensor code, determine if boundary sensors are above/below threshold values and
+  set a variable that we pass into the scenario function later*/
   if(fleftsensor > 200){
     fdet = 0;
   }
   else{
     fdet = 1;
   }
-
   if(frightsensor > 200){
     rdet = 0;
   }
   else{
     fdet = 1;
   }
-
   if(bsensor > 200){
     bdet = 0;
   }
