@@ -22,6 +22,15 @@ int robsense = 0;
 int fleftsensor = 0;
 int frightsensor = 0;
 int bsensor = 0;
+int fdet;
+int rdet;
+int bdet;
+
+//pin defs
+int leftF;
+int rightF;
+int leftB;
+int rightB;
 
 void setup() {
   pinMode(4, OUTPUT);
@@ -37,7 +46,28 @@ void loop() {
   frightsensor = analogRead(A2);
   bsensor = analogRead(A6);
 
-  scenario(robsense, fleftsensor, frightsensor, bsensor);
+  if(fleftsensor > 200){
+    fdet = 0;
+  }
+  else{
+    fdet = 1;
+  }
+
+  if(frightsensor > 200){
+    rdet = 0;
+  }
+  else{
+    fdet = 1;
+  }
+
+  if(bsensor > 200){
+    bdet = 0;
+  }
+  else{
+    bdet = 1;
+  }
+
+  scenario(robsense, fdet, rdet, bdet);
   delay(1);
 }
 
@@ -45,7 +75,7 @@ void scenario(int robsense, int fleftsensor, int frightsensor, int bsensor)
 {
 
   //if the robot senses something,go forward
-  if(robsense <= 1000 && fleftsensor == [low] && frightsensor == [low] && bsensor == [low])
+  if(robsense <= 1000 && fleftsensor == 0 && frightsensor == 0 && bsensor == 0)
   {
     digitalWrite(leftF, HIGH);
     digitalWrite(rightF, HIGH);
@@ -55,7 +85,7 @@ void scenario(int robsense, int fleftsensor, int frightsensor, int bsensor)
 
     
   //if senses nothing, spin
-  if(robsense > 1000 && fleftsensor == [low] && frightsensor == [low] && bsensor == [low])
+  if(robsense > 1000 && fleftsensor == 0 && frightsensor == 0 && bsensor == 0)
   {
     digitalWrite(leftF, LOW);
     digitalWrite(rightF, HIGH);
@@ -65,7 +95,7 @@ void scenario(int robsense, int fleftsensor, int frightsensor, int bsensor)
 
 
   //if there is no robot in front but theres a boundary on the top sensors,reverse
-  if(robsense > 1000 && (fleftsensor == [high] || frightsensor == [high]) && bsensor == [low])
+  if(robsense > 1000 && (fleftsensor == 1 || frightsensor == 1) && bsensor ==  0)
   {
     digitalWrite(leftF, LOW);
     digitalWrite(rightF, LOW);
@@ -76,7 +106,7 @@ void scenario(int robsense, int fleftsensor, int frightsensor, int bsensor)
 
     
 //if there is no robot in front but theres a boundary on the bottom sensors,forward
-  if(robsense > 1000 && (fleftsensor == [low] || frightsensor == [low]) && b)
+  if(robsense > 1000 && (fleftsensor == 0 || frightsensor == 0) && brightsensor == 1)
   {
     digitalWrite(leftF, HIGH;
     digitalWrite(rightF, HIGH);
